@@ -1,2 +1,53 @@
-# KENTO-
-Sitio web oficial de KENTO®: casa creativa que integra tres divisiones especializadas en personalización y moda (KENTO FORM), diseño y desarrollo (KENTO STUDIO), y publicidad y marketing (KENTO MEDIA). Desarrollado desde cero con HTML, CSS y JavaScript.
+# KENTO® — Sitio web oficial
+
+Sitio web oficial de **KENTO®**, desarrollado con HTML5, CSS3 y JavaScript puro (sin dependencias externas). Funciona como puerta de entrada minimalista hacia sus tres divisiones independientes:
+
+- **KENTO FORM** (`/form/`): serigrafía, personalización y línea de ropa propia.
+- **KENTO STUDIO** (`/studio/`): diseño y desarrollo.
+- **KENTO MEDIA** (`/media/`): publicidad y marketing.
+
+## Estructura del proyecto
+
+```text
+KENTO-/
+├── index.html                  # Puerta de entrada exclusiva KENTO®
+├── style.css                   # Sistema visual compartido + identidad por división
+├── script.js                   # Menú móvil accesible, revelados y transiciones
+├── README.md                   # Documentación y guía de actualización
+├── assets/
+│   ├── kento-logo.png          # Logotipo oficial actual (PNG)
+│   └── images/                 # Carpetas preparadas para fotografías reales
+│       ├── form/
+│       ├── studio/
+│       └── media/
+├── form/
+│   └── index.html              # División KENTO FORM
+├── studio/
+│   └── index.html              # División KENTO STUDIO
+└── media/
+    └── index.html              # División KENTO MEDIA
+```
+
+## Sistema visual provisional
+
+- **Negro profundo:** `#08090B` (`--void`)
+- **Grafito:** `#171A20` (`--graphite`)
+- **Plata metálica:** `#AEB5C0` (`--silver`)
+- **Blanco frío:** `#F2F3F5` (`--ice`)
+- **Azul acero (único acento):** `#647C91` (`--steel`)
+- **Tipografías provisionales:** `Syne` (títulos) y `Outfit` (cuerpo).
+
+## Cómo incorporar material definitivo
+
+1. **Logotipo oficial en SVG o PNG:**
+   - Conserva o actualiza `assets/kento-logo.png`, o coloca `assets/kento-logo.svg` y actualiza el atributo `src` en `index.html`, `form/index.html`, `studio/index.html` y `media/index.html`.
+2. **Tipografías definitivas:**
+   - Reemplaza el enlace de Google Fonts en los `<head>` por tus archivos locales (`@font-face` en `style.css`) y ajusta las variables `--font-display` y `--font-body`.
+3. **Fotografías reales de proyectos:**
+   - Guarda las imágenes en `assets/images/form/`, `assets/images/studio/` y `assets/images/media/`.
+   - Dentro de cada `.frame__stage` en las páginas de división, reemplaza los elementos `.frame__badge` y `.frame__hint` por:
+     ```html
+     <img src="../assets/images/form/proyecto-01.jpg" alt="Descripción del proyecto" loading="lazy" decoding="async" />
+     ```
+4. **Textos institucionales, servicios y contacto:**
+   - Actualiza las secciones `Actividad`, `Servicios` y los bloques `.contact-slots` en `form/index.html`, `studio/index.html` y `media/index.html` cuando cuentes con la información comercial oficial.

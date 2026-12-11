@@ -3,13 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>KENTO®</title>
+    <title>KENTO® — BEYOND THE ORDINARY.</title>
     <meta
       name="description"
-      content="KENTO® — puerta de entrada a FORM, STUDIO y MEDIA."
+      content="KENTO® — Puerta de entrada oficial a KENTO FORM, KENTO STUDIO y KENTO MEDIA."
     />
     <meta name="theme-color" content="#08090B" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KENTO® — BEYOND THE ORDINARY." />
+    <meta
+      property="og:description"
+      content="KENTO® — Puerta de entrada oficial a KENTO FORM, KENTO STUDIO y KENTO MEDIA."
+    />
     <link rel="icon" href="assets/kento-logo.png" type="image/png" />
+    <!-- Tipografías provisionales (reemplazables por fuentes definitivas en style.css) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,21 +32,40 @@
 
     <main id="contenido" class="home">
       <header class="home__brand">
+        <!-- Logotipo actual en PNG; preparado para incorporar versión SVG oficial si se requiere -->
         <img
           class="home__logo"
           src="assets/kento-logo.png"
           width="1240"
           height="360"
           alt="KENTO®"
+          decoding="async"
+          fetchpriority="high"
         />
       </header>
+
       <div class="home__rule" aria-hidden="true"></div>
       <p class="home__tagline">BEYOND THE ORDINARY.</p>
+
       <nav class="home__portals" aria-label="Divisiones KENTO">
-        <a class="portal" href="form/">KENTO FORM</a>
-        <a class="portal" href="studio/">KENTO STUDIO</a>
-        <a class="portal" href="media/">KENTO MEDIA</a>
+        <a class="portal" href="form/" data-portal="01">
+          <span class="portal__index" aria-hidden="true">01</span>
+          <span class="portal__label">KENTO FORM</span>
+          <span class="portal__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="portal" href="studio/" data-portal="02">
+          <span class="portal__index" aria-hidden="true">02</span>
+          <span class="portal__label">KENTO STUDIO</span>
+          <span class="portal__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="portal" href="media/" data-portal="03">
+          <span class="portal__index" aria-hidden="true">03</span>
+          <span class="portal__label">KENTO MEDIA</span>
+          <span class="portal__arrow" aria-hidden="true">&rarr;</span>
+        </a>
       </nav>
     </main>
+
+    <script src="script.js" defer></script>
   </body>
 </html>

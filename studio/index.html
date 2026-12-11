@@ -9,6 +9,12 @@
       content="KENTO STUDIO: diseño y desarrollo."
     />
     <meta name="theme-color" content="#08090B" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KENTO STUDIO — KENTO®" />
+    <meta
+      property="og:description"
+      content="KENTO STUDIO: diseño y desarrollo."
+    />
     <link rel="icon" href="../assets/kento-logo.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,14 +24,21 @@
     />
     <link rel="stylesheet" href="../style.css" />
   </head>
-  <body data-division="studio">
+  <body class="page-division" data-division="studio">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="noise" aria-hidden="true"></div>
     <div class="frame-line" aria-hidden="true"></div>
 
     <header class="site-header">
       <a class="brand" href="../">
-        <img src="../assets/kento-logo.png" width="1240" height="360" alt="KENTO®" />
+        <img
+          src="../assets/kento-logo.png"
+          width="1240"
+          height="360"
+          alt="KENTO®"
+          decoding="async"
+        />
         <span class="brand__meta">
           <strong>STUDIO</strong>
           Volver a KENTO®
@@ -41,7 +54,7 @@
       >
         <span></span>
       </button>
-      <nav class="site-nav" id="menu-principal" data-nav aria-label="Principal">
+      <nav class="site-nav" id="menu-principal" data-nav aria-label="Navegación principal">
         <a class="nav-link" href="../">KENTO®</a>
         <a class="nav-link" href="../form/">FORM</a>
         <a class="nav-link is-current" href="../studio/" aria-current="page">STUDIO</a>
@@ -50,93 +63,195 @@
     </header>
 
     <main id="contenido" class="page-main">
-      <section class="hero" data-reveal>
-        <p class="eyebrow">División</p>
+      <section class="hero hero--studio" data-reveal>
+        <div class="hero__meta">
+          <p class="eyebrow">División 02 · Sistemas &amp; Interfaz</p>
+          <span class="division-tag">KENTO STUDIO</span>
+        </div>
         <h1>STUDIO</h1>
         <p class="hero__lead">
-          Diseño y desarrollo. Sistemas, interfaz y ejecución digital con
-          criterio de precisión.
+          Diseño y desarrollo. Arquitectura visual, producto e ingeniería
+          digital con criterio de precisión.
         </p>
+        <ul class="hero__specs" aria-label="Ejes de la división">
+          <li>Identidad &amp; UI</li>
+          <li>Desarrollo Web</li>
+          <li>Sistemas Digitales</li>
+        </ul>
       </section>
 
       <section class="section" data-reveal>
-        <h2>Actividad</h2>
-        <p class="prose">
-          KENTO STUDIO se ocupa de dar forma a productos e interfaces: desde la
-          dirección visual hasta su construcción. El detalle de disciplinas,
-          stack y método de trabajo se incorporará con el material institucional.
-        </p>
+        <div class="section__head">
+          <span class="section__index" aria-hidden="true">01</span>
+          <h2>Actividad</h2>
+        </div>
+        <div class="editorial-split">
+          <p class="prose">
+            KENTO STUDIO proyecta y construye experiencias digitales, sistemas
+            visuales e interfaces. La definición detallada de metodologías,
+            tecnologías y casos reales se integrará cuando se publique el
+            material institucional.
+          </p>
+          <aside class="spec-panel" aria-label="Estado del contenido">
+            <span class="spec-panel__label">Arquitectura provisional</span>
+            <p>
+              Preparado para documentación de procesos, capacidades técnicas y
+              casos de estudio.
+            </p>
+          </aside>
+        </div>
       </section>
 
       <section class="section" data-reveal>
-        <h2>Servicios</h2>
-        <ul class="services">
+        <div class="section__head">
+          <span class="section__index" aria-hidden="true">02</span>
+          <h2>Servicios</h2>
+        </div>
+        <ul class="services services--studio">
           <li class="service">
-            <span>01</span>
-            <div>
-              <h3>Diseño</h3>
-              <p>Identidad, interfaz y sistemas visuales. Alcance por definir.</p>
+            <span class="service__num">01</span>
+            <div class="service__body">
+              <h3>Diseño digital</h3>
+              <p>
+                Dirección de arte, identidad visual e interfaces. El alcance y
+                los entregables se detallarán posteriormente.
+              </p>
             </div>
+            <span class="service__status">Alcance por definir</span>
           </li>
           <li class="service">
-            <span>02</span>
-            <div>
+            <span class="service__num">02</span>
+            <div class="service__body">
               <h3>Desarrollo</h3>
-              <p>Construcción digital de productos y sitios. Especificación pendiente.</p>
+              <p>
+                Construcción de sitios y productos web con foco en rendimiento,
+                estructura y estabilidad.
+              </p>
             </div>
+            <span class="service__status">Especificación pendiente</span>
           </li>
           <li class="service">
-            <span>03</span>
-            <div>
-              <h3>Dirección</h3>
-              <p>Criterio formal a lo largo de un proyecto. Procesos aún no publicados.</p>
+            <span class="service__num">03</span>
+            <div class="service__body">
+              <h3>Sistemas y dirección</h3>
+              <p>
+                Coherencia formal y técnica a lo largo de todo el ciclo de
+                creación digital.
+              </p>
             </div>
+            <span class="service__status">Proceso por publicar</span>
           </li>
         </ul>
       </section>
 
       <section class="section" data-reveal>
-        <h2>Proyectos</h2>
-        <p class="prose">Espacios reservados para fotografías y capturas reales.</p>
-        <div class="gallery">
-          <figure class="frame">
-            <div class="frame__stage" role="img" aria-label="Espacio reservado para fotografía"></div>
-            <figcaption>Proyecto — espacio reservado</figcaption>
+        <div class="section__head">
+          <span class="section__index" aria-hidden="true">03</span>
+          <h2>Proyectos e interfaces</h2>
+        </div>
+        <p class="prose">
+          Espacios reservados para capturas reales de productos, sistemas de
+          diseño y desarrollos (directorio preparado:
+          <code>assets/images/studio/</code>).
+        </p>
+        <div class="gallery gallery--studio">
+          <figure class="frame frame--lead">
+            <div class="frame__bar" aria-hidden="true">
+              <span>01 // VIEWPORT</span>
+              <span>PROVISIONAL</span>
+            </div>
+            <div class="frame__stage" role="img" aria-label="Espacio reservado para captura principal de KENTO STUDIO">
+              <span class="frame__badge">ESPACIO RESERVADO · STUDIO 01</span>
+              <span class="frame__hint">Captura de sistema o producto web</span>
+            </div>
+            <figcaption>
+              <span>Caso digital — Pendiente</span>
+              <span>Formato 16:10</span>
+            </figcaption>
           </figure>
           <figure class="frame">
-            <div class="frame__stage" role="img" aria-label="Espacio reservado para fotografía"></div>
-            <figcaption>Proyecto — espacio reservado</figcaption>
+            <div class="frame__bar" aria-hidden="true">
+              <span>02 // UI</span>
+              <span>PROVISIONAL</span>
+            </div>
+            <div class="frame__stage" role="img" aria-label="Espacio reservado para captura de interfaz">
+              <span class="frame__badge">ESPACIO RESERVADO · STUDIO 02</span>
+              <span class="frame__hint">Sistema de interfaz</span>
+            </div>
+            <figcaption>
+              <span>Diseño UI — Pendiente</span>
+              <span>Formato 16:10</span>
+            </figcaption>
           </figure>
           <figure class="frame">
-            <div class="frame__stage" role="img" aria-label="Espacio reservado para fotografía"></div>
-            <figcaption>Proyecto — espacio reservado</figcaption>
+            <div class="frame__bar" aria-hidden="true">
+              <span>03 // CODE</span>
+              <span>PROVISIONAL</span>
+            </div>
+            <div class="frame__stage" role="img" aria-label="Espacio reservado para captura de desarrollo">
+              <span class="frame__badge">ESPACIO RESERVADO · STUDIO 03</span>
+              <span class="frame__hint">Arquitectura web</span>
+            </div>
+            <figcaption>
+              <span>Desarrollo — Pendiente</span>
+              <span>Formato 16:10</span>
+            </figcaption>
           </figure>
           <figure class="frame">
-            <div class="frame__stage" role="img" aria-label="Espacio reservado para fotografía"></div>
-            <figcaption>Proyecto — espacio reservado</figcaption>
+            <div class="frame__bar" aria-hidden="true">
+              <span>04 // SYSTEM</span>
+              <span>PROVISIONAL</span>
+            </div>
+            <div class="frame__stage" role="img" aria-label="Espacio reservado para captura de identidad">
+              <span class="frame__badge">ESPACIO RESERVADO · STUDIO 04</span>
+              <span class="frame__hint">Identidad y guía</span>
+            </div>
+            <figcaption>
+              <span>Identidad — Pendiente</span>
+              <span>Formato 16:10</span>
+            </figcaption>
           </figure>
         </div>
       </section>
 
       <section class="section" data-reveal>
-        <h2>Contacto</h2>
+        <div class="section__head">
+          <span class="section__index" aria-hidden="true">04</span>
+          <h2>Contacto</h2>
+        </div>
         <div class="contact-block">
           <p>
-            Los datos de contacto se publicarán en una actualización posterior.
-            Esta versión no incluye correo, teléfono ni formularios activos.
+            Los datos oficiales de contacto de KENTO STUDIO se publicarán en
+            una actualización posterior. Esta versión no incluye correo,
+            teléfono ni formularios activos.
           </p>
+          <dl class="contact-slots">
+            <div class="contact-slot">
+              <dt>Correo de división</dt>
+              <dd>[Pendiente de configurar]</dd>
+            </div>
+            <div class="contact-slot">
+              <dt>Redes y repositorios</dt>
+              <dd>[Pendientes de publicación]</dd>
+            </div>
+            <div class="contact-slot">
+              <dt>Consultas de proyecto</dt>
+              <dd>[Canal directo próximamente]</dd>
+            </div>
+          </dl>
+          <a class="return-link" href="../">&larr; Regresar a KENTO®</a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="mark" href="../">KENTO®</a>
+      <a class="mark" href="../">KENTO® — Puerta principal</a>
       <nav class="footer-nav" aria-label="Divisiones">
         <a href="../form/">FORM</a>
-        <a href="../studio/">STUDIO</a>
+        <a href="../studio/" aria-current="page">STUDIO</a>
         <a href="../media/">MEDIA</a>
       </nav>
     </footer>
-    <script src="../script.js"></script>
+    <script src="../script.js" defer></script>
   </body>
 </html>
