@@ -153,7 +153,7 @@
      4. Microinteracción metálica reactiva al puntero
      -------------------------------------------------------------------------- */
   if (canHover && !reduceMotion) {
-    const reactiveNodes = document.querySelectorAll(".portal, .frame__stage");
+    const reactiveNodes = document.querySelectorAll(".portal");
 
     reactiveNodes.forEach((el) => {
       el.addEventListener("pointermove", (event) => {
