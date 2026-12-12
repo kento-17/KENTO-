@@ -835,6 +835,91 @@ ul {
   margin-top: 2rem;
 }
 
+.shirt-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .shirt-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .shirt-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.shirt-card {
+  padding: 0;
+  color: var(--ice);
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.shirt-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+
+.shirt-card__info {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  color: var(--silver);
+  font: 0.95rem var(--font-body);
+}
+
+.shirt-card__info strong {
+  color: var(--ice);
+  font: 700 1.15rem var(--font-display);
+}
+
+.shirt-card__info small {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+html:has(.shirt-viewer[open]) {
+  overflow: hidden;
+}
+
+.shirt-viewer {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.shirt-viewer::backdrop {
+  background: rgba(8, 9, 11, 0.92);
+}
+
+.shirt-viewer img {
+  display: block;
+  max-width: 90vw;
+  max-height: 90dvh;
+}
+
+.shirt-viewer button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--void);
+  color: var(--ice);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
 .frame {
   margin: 0;
 }

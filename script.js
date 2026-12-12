@@ -2,6 +2,23 @@
   "use strict";
 
   const root = document.documentElement;
+  const viewer = document.querySelector(".shirt-viewer");
+  if (viewer) {
+    const preview = new Image();
+    document.querySelectorAll(".shirt-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const image = card.querySelector("img");
+        preview.alt = image.alt;
+        preview.src = image.src;
+        viewer.append(preview);
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener("click", (event) => {
+      if (event.target !== preview) viewer.close();
+    });
+  }
+
   const body = document.body;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
