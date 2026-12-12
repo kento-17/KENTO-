@@ -23,16 +23,32 @@ KENTO-/
 │       │   ├── gorras/         # Collage y muestras de gorras
 │       │   └── vasos-personalizados/ # Collage y muestras de vasos personalizados
 │       ├── studio/
+│       │   └── delicias-belen/  # Portada y cuatro vistas WebP
 │       └── media/
 ├── form/
 │   ├── index.html              # División KENTO FORM (categorías de productos)
 │   └── camisetas/
 │       └── index.html          # Subpágina de categoría Camisetas
 ├── studio/
-│   └── index.html              # División KENTO STUDIO
+│   ├── index.html              # Portafolio de KENTO STUDIO
+│   └── delicias-belen/
+│       └── index.html          # Proyecto 001
 └── media/
     └── index.html              # División KENTO MEDIA
 ```
+
+## Portafolio de KENTO STUDIO
+
+En `/studio/`, toda la tarjeta «Explorar proyecto» enlaza a
+`/studio/delicias-belen/`. La ficha reúne la descripción, las funcionalidades
+y cuatro vistas ampliables. Solo «Visitar sitio web» abre el sitio externo en
+otra pestaña. «Volver a KENTO STUDIO» regresa al portafolio.
+
+Las dos páginas comparten la portada de `assets/images/studio/delicias-belen/`.
+Inicio, Catálogo y Nuestra historia son mockups con vistas móviles ilustrativas.
+Encargos es una captura del sitio publicado. La galería usa dos columnas desde
+601 px y una en pantallas más pequeñas. Para probar las rutas de directorio,
+sirve la raíz del repositorio con un servidor HTTP estático.
 
 ## Sistema visual provisional
 
