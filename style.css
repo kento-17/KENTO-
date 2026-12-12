@@ -1018,8 +1018,43 @@ html:has(.shirt-viewer[open]) {
   aspect-ratio: 4 / 5;
 }
 
-.gallery--studio .frame__stage {
-  aspect-ratio: 16 / 10;
+.studio-project h3 {
+  font: 700 clamp(1.6rem, 4vw, 3rem) var(--font-display);
+}
+
+.studio-cover {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.studio-cover img,
+.studio-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.studio-view {
+  padding: 0;
+  background: var(--graphite);
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+  transition: border-color 0.3s var(--ease);
+}
+
+.studio-view:hover {
+  border-color: var(--steel);
+}
+
+.studio-view .frame__bar {
+  border: 0;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.studio-view:last-child {
+  grid-column: 1 / -1;
 }
 
 .gallery--media .frame--lead .frame__stage {
@@ -1515,8 +1550,8 @@ html:has(.shirt-viewer[open]) {
     grid-column: 1 / -1;
   }
 
-  .gallery--studio {
-    grid-template-columns: repeat(2, 1fr);
+  .studio-views {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .gallery--media {

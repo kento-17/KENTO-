@@ -5,7 +5,7 @@
   const viewer = document.querySelector(".shirt-viewer");
   if (viewer) {
     const preview = new Image();
-    document.querySelectorAll(".shirt-card").forEach((card) => {
+    document.querySelectorAll(".shirt-card, .studio-view").forEach((card) => {
       card.addEventListener("click", () => {
         const image = card.querySelector("img");
         preview.alt = image.alt;
