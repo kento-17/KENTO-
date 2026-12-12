@@ -18,10 +18,16 @@ KENTO-/
 │   ├── kento-logo.png          # Logotipo oficial actual (PNG)
 │   └── images/                 # Carpetas preparadas para fotografías reales
 │       ├── form/
+│       │   ├── camisetas/      # Collage y muestras de camisetas
+│       │   ├── sudaderas/      # Collage y muestras de sudaderas
+│       │   ├── gorras/         # Collage y muestras de gorras
+│       │   └── vasos-personalizados/ # Collage y muestras de vasos personalizados
 │       ├── studio/
 │       └── media/
 ├── form/
-│   └── index.html              # División KENTO FORM
+│   ├── index.html              # División KENTO FORM (categorías de productos)
+│   └── camisetas/
+│       └── index.html          # Subpágina de categoría Camisetas
 ├── studio/
 │   └── index.html              # División KENTO STUDIO
 └── media/
