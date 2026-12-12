@@ -170,27 +170,33 @@ ul {
   z-index: 30;
 }
 
-/* WHITE IGNITION: el recorrido se adapta al contorno sin dibujar un borde. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (offset-path: inset(1px round 10px)) {
-    .frame-line > span {
-      position: absolute;
-      width: 2.5px;
-      height: 2px;
-      background: var(--ice);
-      offset-path: inset(1px round 10px);
-      animation: ignition 6s linear infinite;
-    }
+/* WHITE IGNITION: solo se pinta la estela, nunca el recorrido completo. */
+.frame-line svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 2;
+}
 
-    .frame-line > span:first-child {
-      box-shadow: 0 0 4px 1px var(--ice), 0 0 10px 2px rgba(242, 243, 245, 0.45);
-    }
-  }
+.frame-line rect {
+  stroke-dasharray: 4.5px calc(var(--perimeter) - 4.5px);
+  animation: ignition 6s linear infinite;
+}
+
+.frame-line rect:last-child {
+  filter: drop-shadow(0 0 3px var(--ice)) drop-shadow(0 1px 1px var(--void));
 }
 
 @keyframes ignition {
-  from { offset-distance: calc(0% - var(--trail)); }
-  to { offset-distance: calc(100% - var(--trail)); }
+  from { stroke-dashoffset: var(--trail); }
+  to { stroke-dashoffset: calc(var(--trail) - var(--perimeter)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-line { display: none; }
 }
 
 .scroll-progress {
@@ -323,14 +329,6 @@ ul {
   );
   transform: translateX(-125%);
   transition: transform 0.7s var(--ease);
-}
-
-.portal__index {
-  position: relative;
-  z-index: 1;
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
-  color: var(--accent);
 }
 
 .portal__label {
@@ -745,18 +743,7 @@ ul {
 }
 
 .section__head {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
   margin-bottom: 1.75rem;
-}
-
-.section__index {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--accent);
 }
 
 .section h2 {
@@ -785,14 +772,6 @@ ul {
     border-color 0.35s var(--ease);
 }
 
-.service__num {
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--accent);
-}
-
 .service h3 {
   font-size: 1.2rem;
   letter-spacing: -0.025em;
@@ -812,9 +791,6 @@ ul {
 }
 
 .services--form .service {
-  display: grid;
-  grid-template-columns: 3.5rem 1fr;
-  gap: 0.75rem 1.25rem;
   padding: 1.6rem 1.5rem;
   border: 1px solid var(--line);
   border-left: 2px solid var(--line-strong);
@@ -839,10 +815,6 @@ ul {
   flex-direction: column;
   justify-content: space-between;
   padding: 1.85rem 1.65rem;
-}
-
-.services--studio .service__num {
-  margin-bottom: 1.35rem;
 }
 
 .services--studio .service:hover {
@@ -1085,14 +1057,6 @@ html:has(.shirt-viewer[open]) {
   gap: 0.75rem;
 }
 
-.category-card__index {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--accent);
-}
-
 .category-card h3 {
   font-size: clamp(1.25rem, 2.2vw, 1.55rem);
   letter-spacing: -0.025em;
@@ -1187,7 +1151,7 @@ html:has(.shirt-viewer[open]) {
   color: var(--silver);
 }
 
-.category-showcase__caption span:last-child {
+.category-showcase__caption span + span {
   color: var(--accent);
 }
 
@@ -1429,11 +1393,6 @@ html:has(.shirt-viewer[open]) {
 }
 
 @media (min-width: 761px) {
-  .services--form .service {
-    grid-template-columns: 4rem 1fr;
-    align-items: baseline;
-  }
-
   .services--studio {
     grid-template-columns: repeat(3, 1fr);
   }

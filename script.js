@@ -23,16 +23,36 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // WHITE IGNITION: separación fija para que la estela conserve su longitud al girar.
+  // WHITE IGNITION: una vuelta por perímetro, con una estela fija de 36 px.
   const frame = document.querySelector(".frame-line");
   if (frame) {
-    const length = 34;
-    for (let distance = 0; distance < length; distance += 2) {
-      const segment = document.createElement("span");
-      segment.style.setProperty("--trail", distance + "px");
-      segment.style.opacity = (1 - distance / length) ** 1.5;
-      frame.append(segment);
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    const segments = [];
+    for (let i = 9; i > 0; i--) {
+      const rect = document.createElementNS(ns, "rect");
+      rect.setAttribute("x", "1");
+      rect.setAttribute("y", "1");
+      rect.setAttribute("rx", "10");
+      rect.style.setProperty("--trail", i * 4 + "px");
+      rect.style.opacity = ((10 - i) / 9) ** 1.5;
+      segments.push(rect);
+      svg.append(rect);
     }
+
+    const resize = () => {
+      const { width, height } = frame.getBoundingClientRect();
+      if (width <= 2 || height <= 2) return;
+      for (const rect of segments) {
+        rect.setAttribute("width", width - 2);
+        rect.setAttribute("height", height - 2);
+      }
+      svg.style.setProperty("--perimeter", segments[0].getTotalLength() + "px");
+    };
+
+    frame.append(svg);
+    resize();
+    new ResizeObserver(resize).observe(frame);
   }
 
   /* --------------------------------------------------------------------------
