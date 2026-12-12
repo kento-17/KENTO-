@@ -168,7 +168,29 @@ ul {
   position: fixed;
   inset: 0.75rem;
   z-index: 30;
-  border: 1px solid var(--line);
+}
+
+/* WHITE IGNITION: el recorrido se adapta al contorno sin dibujar un borde. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: inset(1px round 10px)) {
+    .frame-line > span {
+      position: absolute;
+      width: 2.5px;
+      height: 2px;
+      background: var(--ice);
+      offset-path: inset(1px round 10px);
+      animation: ignition 6s linear infinite;
+    }
+
+    .frame-line > span:first-child {
+      box-shadow: 0 0 4px 1px var(--ice), 0 0 10px 2px rgba(242, 243, 245, 0.45);
+    }
+  }
+}
+
+@keyframes ignition {
+  from { offset-distance: calc(0% - var(--trail)); }
+  to { offset-distance: calc(100% - var(--trail)); }
 }
 
 .scroll-progress {
@@ -199,7 +221,7 @@ ul {
   flex-direction: column;
   min-height: 100dvh;
   background:
-    radial-gradient(ellipse 65% 45% at calc(50% + var(--ambient-shift, 0%)) 42%, rgba(100, 124, 145, 0.09), transparent 72%),
+    radial-gradient(ellipse 65% 45% at calc(50% + var(--ambient-shift, 0%)) 42%, rgba(100, 124, 145, 0.15), transparent 72%),
     radial-gradient(circle at calc(50% - var(--ambient-shift, 0%)) 100%, rgba(23, 26, 32, 0.85), var(--void) 68%);
 }
 
@@ -374,7 +396,7 @@ ul {
 
 [data-division="form"]::before {
   background:
-    radial-gradient(ellipse 55% 40% at calc(88% - var(--ambient-shift, 0%)) 12%, rgba(100, 124, 145, 0.1), transparent 70%),
+    radial-gradient(ellipse 55% 40% at calc(88% - var(--ambient-shift, 0%)) 12%, rgba(100, 124, 145, 0.16), transparent 70%),
     repeating-linear-gradient(
       90deg,
       transparent,
@@ -385,7 +407,7 @@ ul {
 
 [data-division="studio"]::before {
   background:
-    radial-gradient(ellipse 50% 42% at calc(15% + var(--ambient-shift, 0%)) 15%, rgba(100, 124, 145, 0.11), transparent 70%),
+    radial-gradient(ellipse 50% 42% at calc(15% + var(--ambient-shift, 0%)) 15%, rgba(100, 124, 145, 0.17), transparent 70%),
     linear-gradient(rgba(174, 181, 192, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(174, 181, 192, 0.03) 1px, transparent 1px);
   background-size: auto, 48px 48px, 48px 48px;
@@ -393,7 +415,7 @@ ul {
 
 [data-division="media"]::before {
   background:
-    radial-gradient(ellipse 65% 38% at 50% calc(8% + var(--ambient-shift, 0%)), rgba(100, 124, 145, 0.12), transparent 72%),
+    radial-gradient(ellipse 65% 38% at 50% calc(8% + var(--ambient-shift, 0%)), rgba(100, 124, 145, 0.18), transparent 72%),
     repeating-linear-gradient(
       180deg,
       transparent,
@@ -668,36 +690,36 @@ ul {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: radial-gradient(ellipse at 100% calc(50% - var(--ambient-shift, 0%)), var(--accent-soft), transparent 70%);
+  background: radial-gradient(ellipse at 100% calc(50% - var(--ambient-shift, 0%)), rgba(100, 124, 145, 0.19), transparent 70%);
 }
 
 /* Cada patrón recorre una celda completa para cerrar el ciclo sin saltos. */
 @media (prefers-reduced-motion: no-preference) {
   .page-home {
-    animation: pageIn 0.55s var(--ease) both, ambientLight 24s ease-in-out infinite alternate;
+    animation: pageIn 0.55s var(--ease) both, ambientLight 8s ease-in-out -1s infinite alternate;
   }
 
   .hero--media.launch {
-    animation: ambientLight 28s ease-in-out infinite alternate;
+    animation: ambientLight 8s ease-in-out -1s infinite alternate;
   }
 
   [data-division="form"]::before {
     background-size: auto, 180px 100%;
-    animation: ambientLight 22s ease-in-out infinite alternate, formLines 90s linear infinite;
+    animation: ambientLight 8s ease-in-out -1s infinite alternate, formLines 15s linear infinite;
   }
 
   [data-division="studio"]::before {
-    animation: ambientLight 26s ease-in-out infinite alternate, studioGrid 48s linear infinite;
+    animation: ambientLight 8s ease-in-out -1s infinite alternate, studioGrid 10s linear infinite;
   }
 
   [data-division="media"]::before {
     background-size: auto, 100% 64px;
-    animation: ambientLight 20s ease-in-out infinite alternate, mediaLines 56s linear infinite;
+    animation: ambientLight 8s ease-in-out -1s infinite alternate, mediaLines 12s linear infinite;
   }
 }
 
 @keyframes ambientLight {
-  to { --ambient-shift: 9%; }
+  to { --ambient-shift: 35%; }
 }
 
 @keyframes formLines {

@@ -23,6 +23,18 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // WHITE IGNITION: separación fija para que la estela conserve su longitud al girar.
+  const frame = document.querySelector(".frame-line");
+  if (frame) {
+    const length = 34;
+    for (let distance = 0; distance < length; distance += 2) {
+      const segment = document.createElement("span");
+      segment.style.setProperty("--trail", distance + "px");
+      segment.style.opacity = (1 - distance / length) ** 1.5;
+      frame.append(segment);
+    }
+  }
+
   /* --------------------------------------------------------------------------
      1. Menú móvil accesible
      -------------------------------------------------------------------------- */
