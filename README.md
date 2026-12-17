@@ -1,75 +1,98 @@
 # KENTO® — Sitio web oficial
 
-Sitio web oficial de **KENTO®**, desarrollado con HTML5, CSS3 y JavaScript puro (sin dependencias externas). Funciona como puerta de entrada minimalista hacia sus tres divisiones independientes:
+Sitio multipágina en español construido con HTML, CSS y JavaScript puro.
+No requiere instalación ni compilación. Las fuentes Syne y Outfit se solicitan
+a Google Fonts y cuentan con alternativas locales del sistema.
 
-- **KENTO FORM** (`/form/`): serigrafía, personalización y línea de ropa propia.
-- **KENTO STUDIO** (`/studio/`): diseño y desarrollo.
-- **KENTO MEDIA** (`/media/`): publicidad y marketing.
+## Navegación
 
-## Estructura del proyecto
+| Ruta | Contenido |
+| --- | --- |
+| `/` | Portada y acceso a las tres divisiones |
+| `/form/` | KENTO FORM y categorías de producto |
+| `/form/camisetas/` | Anime Series |
+| `/form/sudaderas/` | Football Series |
+| `/form/gorras/` | Gaming & Anime Series |
+| `/form/vasos-personalizados/` | Avance de vasos personalizados · Coming Soon |
+| `/studio/` | Portafolio de KENTO STUDIO |
+| `/studio/delicias-belen/` | Proyecto 001 · Delicias Belén |
+| `/media/` | KENTO MEDIA · Coming Soon |
 
-```text
-KENTO-/
-├── index.html                  # Puerta de entrada exclusiva KENTO®
-├── style.css                   # Sistema visual compartido + identidad por división
-├── script.js                   # Menú móvil accesible, revelados y transiciones
-├── README.md                   # Documentación y guía de actualización
-├── assets/
-│   ├── kento-logo.png          # Logotipo oficial actual (PNG)
-│   └── images/                 # Carpetas preparadas para fotografías reales
-│       ├── form/
-│       │   ├── camisetas/      # Collage y muestras de camisetas
-│       │   ├── sudaderas/      # Collage y muestras de sudaderas
-│       │   ├── gorras/         # Collage y muestras de gorras
-│       │   └── vasos-personalizados/ # Collage y muestras de vasos personalizados
-│       ├── studio/
-│       │   └── delicias-belen/  # Portada y cuatro vistas WebP
-│       └── media/
-├── form/
-│   ├── index.html              # División KENTO FORM (categorías de productos)
-│   └── camisetas/
-│       └── index.html          # Subpágina de categoría Camisetas
-├── studio/
-│   ├── index.html              # Portafolio de KENTO STUDIO
-│   └── delicias-belen/
-│       └── index.html          # Proyecto 001
-└── media/
-    └── index.html              # División KENTO MEDIA
-```
+Cada ruta tiene su propio `index.html`. Para probar la navegación, sirve la raíz
+del repositorio mediante un servidor HTTP estático con índices de directorio.
+Si ya tienes Python 3 instalado, puedes usar `python -m http.server 8000 --bind 127.0.0.1`
+y abrir `http://127.0.0.1:8000/`.
 
-## Portafolio de KENTO STUDIO
+## Recursos compartidos
 
-En `/studio/`, toda la tarjeta «Explorar proyecto» enlaza a
-`/studio/delicias-belen/`. La ficha reúne la descripción, las funcionalidades
-y cuatro vistas ampliables. Solo «Visitar sitio web» abre el sitio externo en
-otra pestaña. «Volver a KENTO STUDIO» regresa al portafolio.
+- `style.css` define la identidad visual, los fondos, las galerías y el diseño adaptable.
+- `script.js` gestiona el menú móvil, el visor, las transiciones, el indicador de lectura y WHITE IGNITION.
+- `assets/kento-logo.png` contiene el logotipo. Las imágenes de las divisiones se organizan en `assets/images/`.
+- La navegación y los enlaces de contacto están en el HTML de cada página.
 
-Las dos páginas comparten la portada de `assets/images/studio/delicias-belen/`.
-Inicio, Catálogo y Nuestra historia son mockups con vistas móviles ilustrativas.
-Encargos es una captura del sitio publicado. La galería usa dos columnas desde
-601 px y una en pantallas más pequeñas. Para probar las rutas de directorio,
-sirve la raíz del repositorio con un servidor HTTP estático.
+## Funcionamiento y comprobaciones
 
-## Sistema visual provisional
+El contenido se muestra por defecto. Sin JavaScript, los enlaces de navegación
+quedan visibles en móvil y cada muestra abre su imagen directamente.
+Con JavaScript, el visor se cierra con el botón, Escape o un clic en el fondo.
 
-- **Negro profundo:** `#08090B` (`--void`)
-- **Grafito:** `#171A20` (`--graphite`)
-- **Plata metálica:** `#AEB5C0` (`--silver`)
-- **Blanco frío:** `#F2F3F5` (`--ice`)
-- **Azul acero (único acento):** `#647C91` (`--steel`)
-- **Tipografías provisionales:** `Syne` (títulos) y `Outfit` (cuerpo).
+Las apariciones de secciones son opcionales. WHITE IGNITION ajusta su recorrido
+al tamaño de la pantalla mediante ResizeObserver o el evento de redimensionamiento.
+El sitio respeta la preferencia de movimiento reducido.
 
-## Cómo incorporar material definitivo
+Al revisar cambios, comprueba las nueve rutas con y sin JavaScript, el menú
+con teclado, el visor y los enlaces de regreso. Conserva la identificación de
+las muestras digitales y el aviso sobre las vistas móviles ilustrativas de
+Delicias Belén. La imagen de Encargos es una captura del sitio publicado.
 
-1. **Logotipo oficial en SVG o PNG:**
-   - Conserva o actualiza `assets/kento-logo.png`, o coloca `assets/kento-logo.svg` y actualiza el atributo `src` en `index.html`, `form/index.html`, `studio/index.html` y `media/index.html`.
-2. **Tipografías definitivas:**
-   - Reemplaza el enlace de Google Fonts en los `<head>` por tus archivos locales (`@font-face` en `style.css`) y ajusta las variables `--font-display` y `--font-body`.
-3. **Fotografías reales de proyectos:**
-   - Guarda las imágenes en `assets/images/form/`, `assets/images/studio/` y `assets/images/media/`.
-   - Dentro de cada `.frame__stage` en las páginas de división, reemplaza los elementos `.frame__badge` y `.frame__hint` por:
-     ```html
-     <img src="../assets/images/form/proyecto-01.jpg" alt="Descripción del proyecto" loading="lazy" decoding="async" />
-     ```
-4. **Textos institucionales, servicios y contacto:**
-   - Actualiza las secciones `Actividad`, `Servicios` y los bloques `.contact-slots` en `form/index.html`, `studio/index.html` y `media/index.html` cuando cuentes con la información comercial oficial.
+## Publicación y rastreo
+
+El dominio oficial es [kento17.vercel.app](https://kento17.vercel.app/).
+Vercel está conectado a la rama `main` de [kento-17/KENTO-](https://github.com/kento-17/KENTO-).
+Un push puede iniciar un despliegue de producción y requiere autorización.
+
+`vercel.json` configura un sitio estático sin dependencias. Su comando de
+empaquetado usa GNU cp en Linux y conserva la estructura de directorios en
+una carpeta nueva `dist/`. Solo se sirven los HTML previstos, CSS, JavaScript,
+archivos públicos de rastreo y recursos gráficos seleccionados. Si incorporas
+rutas o tipos de archivo nuevos, revisa la lista de inclusión. Mantén fuera
+de esos directorios cualquier recurso privado. La salida no debe versionarse.
+
+Los directorios usan barra final. `404.html` usa rutas desde la raíz para
+funcionar también en enlaces rotos anidados. Los recursos de `/assets/`
+se almacenan por un día. Los demás archivos se revalidan en cada solicitud.
+La política de seguridad admite el código local, las texturas integradas y
+las fuentes de Google. Revisa las cabeceras al añadir nuevos orígenes.
+
+### Páginas del sitemap y recursos para compartir
+
+| Ruta indexable | Imagen existente para compartir |
+| --- | --- |
+| `/` | `assets/kento-logo.png` |
+| `/form/` | `assets/images/form/camisetas/camisetas-collage.jpg` |
+| `/form/camisetas/` | `assets/images/form/camisetas/camisetas-collage.jpg` |
+| `/form/sudaderas/` | `assets/images/form/sudaderas/sudaderas-collage.jpg` |
+| `/form/gorras/` | `assets/images/form/gorras/gorras-collage.webp` |
+| `/studio/` | `assets/images/studio/delicias-belen/delicias-belen-cover.webp` |
+| `/studio/delicias-belen/` | `assets/images/studio/delicias-belen/delicias-belen-cover.webp` |
+
+Mantén `/media/` y `/form/vasos-personalizados/` fuera del sitemap mientras
+sean Coming Soon. Ambas llevan `noindex, follow`. Permite el rastreo para
+que se lea esa directiva. Para compartirlas, usa el logotipo y
+`assets/images/form/vasos-personalizados/vasos-collage.webp`, respectivamente.
+
+### Mantenimiento
+
+Al añadir o retirar una página, actualiza `sitemap.xml`, `llms.txt`, los enlaces
+canónicos, las vistas previas sociales y las URL de los datos estructurados.
+Los identificadores de Schema.org usan el origen oficial aunque el sitio se
+consulte en local. La página de error no pertenece al sitemap.
+
+Después de un despliegue autorizado, verifica el estado HTTP de las rutas
+públicas y de una ruta inexistente, las redirecciones, las cabeceras y el
+recorte de las vistas previas en redes sociales.
+
+La política de `robots.txt` permite los agentes de búsqueda y de vistas previas
+enumerados. Bloquea los de entrenamiento y, por precaución, los no enumerados.
+Revisa esta lista antes de incorporar otro buscador. Las reglas son voluntarias
+y no sustituyen controles de acceso.

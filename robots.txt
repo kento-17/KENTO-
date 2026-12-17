@@ -1,0 +1,35 @@
+# Buscadores y consultas de usuarios
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Google-InspectionTool
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Allow: /
+
+# Vistas previas de enlaces
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: LinkedInBot
+User-agent: WhatsApp
+User-agent: Slackbot-LinkExpanding
+User-agent: Discordbot
+User-agent: TelegramBot
+Allow: /
+
+# Entrenamiento y recopilación de datos
+User-agent: GPTBot
+User-agent: Google-Extended
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: Amazonbot
+Disallow: /
+
+# Los agentes sin autorización explícita quedan excluidos.
+User-agent: *
+Disallow: /
+
+Sitemap: https://kento17.vercel.app/sitemap.xml

@@ -698,7 +698,8 @@ ul {
   }
 
   .hero--media.launch {
-    animation: ambientLight 8s ease-in-out -1s infinite alternate;
+    --ambient-animation: ambientLight 8s ease-in-out -1s infinite alternate;
+    animation: var(--ambient-animation);
   }
 
   [data-division="form"]::before {
@@ -856,6 +857,7 @@ ul {
 
 .shirt-card img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: contain;
 }
@@ -1293,17 +1295,15 @@ html:has(.shirt-viewer[open]) {
    Animaciones de entrada y revelado
    ========================================================================== */
 
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.8s var(--ease),
-    transform 0.8s var(--ease);
+[data-reveal].is-in {
+  animation: var(--ambient-animation, none), reveal 0.8s var(--ease);
 }
 
-[data-reveal].is-in {
-  opacity: 1;
-  transform: none;
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
 }
 
 @keyframes pageIn {
@@ -1331,11 +1331,28 @@ html:has(.shirt-viewer[open]) {
    ========================================================================== */
 
 @media (max-width: 760px) {
-  .menu-toggle {
+  body:not(.menu-ready) .site-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  body:not(.menu-ready) .site-nav {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+  }
+
+  body:not(.menu-ready) .nav-link {
+    padding: 0.65rem 0;
+    letter-spacing: 0.12em;
+  }
+
+  .menu-ready .menu-toggle {
     display: inline-flex;
   }
 
-  .site-nav {
+  .menu-ready .site-nav {
     position: fixed;
     inset: 0;
     z-index: 26;
@@ -1359,7 +1376,7 @@ html:has(.shirt-viewer[open]) {
     visibility: visible;
   }
 
-  .nav-link {
+  .menu-ready .nav-link {
     font-size: 1.25rem;
     letter-spacing: 0.28em;
   }

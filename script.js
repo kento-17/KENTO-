@@ -3,15 +3,18 @@
 
   const root = document.documentElement;
   const viewer = document.querySelector(".shirt-viewer");
-  if (viewer) {
+  if (viewer && typeof viewer.showModal === "function") {
     const preview = new Image();
     document.querySelectorAll(".shirt-card, .studio-view").forEach((card) => {
-      card.addEventListener("click", () => {
+      card.setAttribute("aria-haspopup", "dialog");
+      card.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         const image = card.querySelector("img");
         preview.alt = image.alt;
         preview.src = image.src;
         viewer.append(preview);
         viewer.showModal();
+        event.preventDefault();
       });
     });
     viewer.addEventListener("click", (event) => {
@@ -51,8 +54,21 @@
     };
 
     frame.append(svg);
-    resize();
-    new ResizeObserver(resize).observe(frame);
+    const resizeSafely = () => {
+      try {
+        resize();
+      } catch {
+        svg.remove();
+      }
+    };
+    resizeSafely();
+    try {
+      const observer = new ResizeObserver(resizeSafely);
+      observer.observe(frame);
+    } catch {
+      window.addEventListener("resize", resizeSafely);
+      window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", resizeSafely);
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -121,11 +137,12 @@
       }
     });
 
-    mobileMq.addEventListener("change", (event) => {
+    mobileMq.addEventListener?.("change", (event) => {
       if (!event.matches && body.classList.contains("is-open")) {
         setMenuState(false);
       }
     });
+    body.classList.add("menu-ready");
   }
 
   /* --------------------------------------------------------------------------
@@ -133,16 +150,15 @@
      -------------------------------------------------------------------------- */
   const revealNodes = document.querySelectorAll("[data-reveal]");
 
-  if (revealNodes.length) {
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      revealNodes.forEach((node) => node.classList.add("is-in"));
-    } else {
-      const observer = new IntersectionObserver(
-        (entries) => {
+  if (revealNodes.length && !reduceMotion && "IntersectionObserver" in window) {
+    let observer;
+    try {
+      observer = new IntersectionObserver(
+        (entries, current) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("is-in");
-              observer.unobserve(entry.target);
+              current.unobserve(entry.target);
             }
           });
         },
@@ -150,6 +166,8 @@
       );
 
       revealNodes.forEach((node) => observer.observe(node));
+    } catch {
+      observer?.disconnect?.();
     }
   }
 

@@ -1,0 +1,30 @@
+# KENTO®
+
+> KENTO® reúne tres divisiones de serigrafía y personalización, diseño y desarrollo digital, y publicidad y marketing.
+
+[Sitio oficial de KENTO®](https://kento17.vercel.app/)
+
+## KENTO FORM
+
+- [KENTO FORM](https://kento17.vercel.app/form/): serigrafía sobre prendas y textiles, personalización y línea de ropa propia.
+- [Camisetas](https://kento17.vercel.app/form/camisetas/): Anime Series, seis diseños inspirados en Black Clover y Jujutsu Kaisen.
+- [Sudaderas](https://kento17.vercel.app/form/sudaderas/): Football Series, cuatro diseños inspirados en Real Madrid, FC Barcelona, Bayern Múnich y Paris Saint-Germain.
+- [Gorras](https://kento17.vercel.app/form/gorras/): Gaming & Anime Series, cinco diseños inspirados en videojuegos y anime.
+
+Las imágenes de las colecciones son muestras digitales. No indican existencias, precios ni condiciones de venta. Vasos personalizados figura como Coming Soon.
+
+## KENTO STUDIO
+
+- [KENTO STUDIO](https://kento17.vercel.app/studio/): dirección de arte, identidad visual, interfaces, sistemas de diseño y desarrollo web.
+- [Delicias Belén](https://kento17.vercel.app/studio/delicias-belen/): proyecto web para una repostería casera, con catálogo de postres, filtros por categoría y encargos por WhatsApp.
+
+Las vistas móviles del proyecto son ilustrativas. Encargos es una captura del sitio publicado. El canal de pedidos pertenece a Delicias Belén.
+
+## KENTO MEDIA
+
+División de publicidad y marketing centrada en estrategia de marca, campañas y contenido digital. Su página está en estado Coming Soon.
+
+## Contacto oficial de KENTO® y sus divisiones
+
+- [Redes sociales](https://guns.lol/kento17)
+- [arase.kento17@gmail.com](mailto:arase.kento17@gmail.com)
