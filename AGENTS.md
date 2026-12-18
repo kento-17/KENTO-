@@ -24,6 +24,19 @@ Estas instrucciones se aplican a todo el repositorio.
 - Actualiza los metadatos, JSON-LD y llms.txt al modificar el contenido público. Usa únicamente el dominio que confirme el propietario. Consulta el README para los pasos de publicación.
 - Las páginas Coming Soon deben poder rastrearse para leer noindex y deben quedar fuera del sitemap. No habilites rastreadores de entrenamiento de IA sin consultar al propietario.
 
+## Recursos gráficos
+
+Prioriza la calidad visual y conserva las proporciones originales. Los pesos son orientativos.
+
+| Recurso | Formato | Peso objetivo |
+| --- | --- | --- |
+| Mockups individuales | WebP | 100–200 KB |
+| Collages | WebP | 150–300 KB |
+| Banners | WebP | 200–400 KB |
+| Logotipos | PNG transparente | Menos de 150 KB |
+
+En Camisetas, añade las fichas a la sección correspondiente. Para una colección nueva, usa una sección con `data-collection` y su nombre de filtro. El orden del HTML determina la prioridad y los filtros se generan automáticamente.
+
 ## Verificación
 
 - Verifica enlaces, imágenes, jerarquía de títulos y JSON-LD en las páginas afectadas. Comprueba escritorio y móvil, funcionamiento con y sin JavaScript y movimiento reducido cuando corresponda.

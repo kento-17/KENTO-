@@ -2,6 +2,33 @@
   "use strict";
 
   const root = document.documentElement;
+  const filters = document.querySelector(".shirt-filters");
+  if (filters) {
+    const collections = filters.parentElement.querySelectorAll("[data-collection]");
+    const addFilter = (label, selected) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.setAttribute("aria-pressed", String(!selected));
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-pressed") === "true") return;
+        for (const option of filters.children) {
+          option.setAttribute("aria-pressed", String(option === button));
+        }
+        for (const section of collections) {
+          section.hidden = Boolean(selected && section !== selected);
+          if (!section.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            section.animate?.([{ opacity: 0.45 }, { opacity: 1 }], 280);
+          }
+        }
+      });
+      filters.append(button);
+    };
+    addFilter("Todas");
+    collections.forEach((section) => addFilter(section.dataset.collection, section));
+    filters.hidden = false;
+  }
+
   const viewer = document.querySelector(".shirt-viewer");
   if (viewer && typeof viewer.showModal === "function") {
     const preview = new Image();

@@ -832,6 +832,72 @@ ul {
   margin-top: 2rem;
 }
 
+.shirt-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.shirt-filters button {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--silver);
+  font: 500 0.95rem var(--font-body);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.shirt-filters button:hover {
+  border-color: var(--accent-line);
+}
+
+.shirt-filters button[aria-pressed="true"] {
+  background: var(--ice);
+  color: #08090b;
+}
+
+.shirt-catalog h3 {
+  margin: 3rem 0 0;
+  font: 700 clamp(1.2rem, 3vw, 1.8rem) var(--font-display);
+}
+
+.shirt-catalog .shirt-gallery {
+  margin-top: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  align-items: start;
+}
+
+.shirt-catalog .shirt-card img {
+  aspect-ratio: auto;
+}
+
+.shirt-catalog .shirt-wide:only-child {
+  grid-column: 1 / -1;
+}
+
+.shirt-catalog .shirt-card:only-child:not(.shirt-wide) {
+  max-width: 380px;
+}
+
+.faith-designs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+  list-style: decimal-leading-zero inside;
+  color: var(--silver);
+}
+
+@media (max-width: 680px) {
+  .faith-designs {
+    grid-template-columns: 1fr;
+  }
+}
+
 .shirt-gallery {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }

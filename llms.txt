@@ -7,7 +7,7 @@
 ## KENTO FORM
 
 - [KENTO FORM](https://kento17.vercel.app/form/): serigrafía sobre prendas y textiles, personalización y línea de ropa propia.
-- [Camisetas](https://kento17.vercel.app/form/camisetas/): Anime Series, seis diseños inspirados en Black Clover y Jujutsu Kaisen.
+- [Camisetas](https://kento17.vercel.app/form/camisetas/): Holiday Collection 2026/2027, Jujutsu Kaisen, Black Clover, Demon Slayer y Faith Collection.
 - [Sudaderas](https://kento17.vercel.app/form/sudaderas/): Football Series, cuatro diseños inspirados en Real Madrid, FC Barcelona, Bayern Múnich y Paris Saint-Germain.
 - [Gorras](https://kento17.vercel.app/form/gorras/): Gaming & Anime Series, cinco diseños inspirados en videojuegos y anime.
 
