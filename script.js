@@ -1,6 +1,19 @@
 (function () {
   "use strict";
 
+  // Vercel Web Analytics registra la visita automáticamente al cargar.
+  const analyticsPath = "/_vercel/insights/script.js";
+  if (location.origin === "https://kento17.vercel.app" &&
+      !document.querySelector(`script[src="${analyticsPath}"]`)) {
+    window.va = window.va || function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+    const analytics = document.createElement("script");
+    analytics.src = analyticsPath;
+    analytics.defer = true;
+    document.head.append(analytics);
+  }
+
   const root = document.documentElement;
   const filters = document.querySelector(".shirt-filters");
   if (filters) {
