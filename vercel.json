@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "mkdir dist && cp --parents index.html 404.html form/index.html form/*/index.html studio/index.html studio/*/index.html media/index.html style.css script.js robots.txt sitemap.xml llms.txt assets/kento-logo.png assets/images/form/*/*.jpg assets/images/form/*/*.webp assets/images/studio/*/*.webp dist/",
+  "buildCommand": "mkdir dist && cp --parents index.html 404.html */index.html form/*/index.html studio/*/index.html style.css script.js robots.txt sitemap.xml llms.txt assets/kento-logo.png assets/images/form/*/*.jpg assets/images/*/*/*.webp dist/",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "headers": [
