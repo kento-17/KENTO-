@@ -609,7 +609,7 @@ ul {
   font-weight: 500;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #7891a6;
 }
 
 .division-tag {
@@ -1353,6 +1353,7 @@ html:has(.shirt-viewer[open]) {
 
 .mark:hover,
 .footer-nav a:hover,
+[data-division="form"] .footer-nav a[aria-current="location"],
 .footer-nav a[aria-current="page"] {
   color: var(--ice);
 }
@@ -1440,6 +1441,8 @@ html:has(.shirt-viewer[open]) {
   .is-open .site-nav {
     opacity: 1;
     visibility: visible;
+    /* Permite enfocar el primer enlace desde el inicio del fundido. */
+    transition-property: opacity;
   }
 
   .menu-ready .nav-link {
